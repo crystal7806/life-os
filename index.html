@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17251f">
+  <title>Shruti's 2027 Life OS</title>
+  <!-- CSS File Linked Here -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">shruti<span style="color:#a9c7b2">.</span>life<small>2027 · personal operating system</small></div>
+      <nav class="nav" id="nav">
+        <button class="active" data-view="dashboard"><span class="ico">⌂</span>Dashboard</button>
+        <button data-view="calendar"><span class="ico">▦</span>Year calendar</button>
+        <button data-view="tasks"><span class="ico">☷</span>Tasks & goals</button>
+        <button data-view="academics"><span class="ico">▤</span>RGPV academics</button>
+        <button data-view="skills"><span class="ico">⌘</span>Skills roadmap</button>
+        <button data-view="habits"><span class="ico">✓</span>Habits & wellness</button>
+        <button data-view="budget"><span class="ico">₹</span>Budget</button>
+        <button data-view="reviews"><span class="ico">✧</span>Monthly review</button>
+      </nav>
+      <div class="side-note">A calm, consistent year.<br>Progress over perfection.</div>
+    </aside>
+
+    <main>
+      <header class="top">
+        <div>
+          <div class="eyebrow">Your 2027 command centre</div>
+          <h1 id="pageTitle">Good day, Shruti.</h1>
+          <div class="date-now" id="todayLabel"></div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="exportBtn">Export backup</button>
+          <button class="btn primary" id="quickAdd">＋ Add task</button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD VIEW -->
+      <section class="view active" id="dashboard">
+        <div class="grid stats">
+          <div class="stat"><div class="label">Tasks completed</div><strong id="taskStat">0</strong><small>of your 2027 tasks</small></div>
+          <div class="stat"><div class="label">Habit check-ins</div><strong id="habitStat">0</strong><small>small steps count</small></div>
+          <div class="stat"><div class="label">Days into 2027</div><strong id="dayStat">1</strong><small>keep showing up</small></div>
+          <div class="stat"><div class="label">Year completion</div><strong id="yearStat">0%</strong><small>calendar progress</small></div>
+        </div>
+        <div class="grid cols">
+          <div class="panel">
+            <div class="row"><h2>Today's focus</h2><span class="tag" id="todayDateTag"></span></div>
+            <div id="todayTasks" class="list"></div>
+            <button class="btn" style="margin-top:12px" onclick="showView('tasks')">Open task list →</button>
+          </div>
+          <div class="panel">
+            <h2>2027 goals at a glance</h2>
+            <div class="list" id="goalSummary"></div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:15px">
+          <h2>Quick access</h2>
+          <div class="quick">
+            <button onclick="showView('calendar')">▦ <b>Calendar</b><small>All 365 days</small></button>
+            <button onclick="showView('academics')">▤ <b>RGPV</b><small>Subjects & exams</small></button>
+            <button onclick="showView('skills')">⌘ <b>Skills</b><small>Learning progress</small></button>
+            <button onclick="showView('habits')">✓ <b>Habits</b><small>Daily check-ins</small></button>
+            <button onclick="showView('budget')">₹ <b>Budget</b><small>Income & expenses</small></button>
+            <button onclick="showView('reviews')">✧ <b>Review</b><small>Monthly reflection</small></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALENDAR VIEW -->
+      <section class="view" id="calendar">
+        <div class="panel">
+          <div class="month-head">
+            <button class="btn" id="prevMonth">←</button>
+            <h2 id="monthTitle">January 2027</h2>
+            <button class="btn" id="nextMonth">→</button>
+          </div>
+          <div class="calendar" id="calendarGrid"></div>
+        </div>
+        <div class="two">
+          <div class="panel">
+            <h2 id="selectedDateTitle">Select a date</h2>
+            <div class="muted" style="font-size:12px">Tap any date to view or add its plans.</div>
+            <div id="selectedDayItems" class="list" style="margin-top:12px"></div>
+          </div>
+          <div class="panel">
+            <h2>Add an event or day off</h2>
+            <div class="field"><label>Title</label><input id="eventTitle" placeholder="e.g. RGPV exam / holiday / personal plan"></div>
+            <div class="formrow">
+              <div class="field"><label>Type</label>
+                <select id="eventType">
+                  <option>Personal</option>
+                  <option>RGPV Exam</option>
+                  <option>Study</option>
+                  <option>Holiday / Day off</option>
+                  <option>Festival</option>
+                  <option>Deadline</option>
+                </select>
+              </div>
+              <div class="field"><label>Date</label><input id="eventDate" type="date" min="2027-01-01" max="2027-12-31"></div>
+            </div>
+            <button class="btn primary" id="saveEvent">Save event</button>
+            <div class="notice" style="margin-top:12px">Festival dates and RGPV exam dates are not pre-filled as official dates. Add or edit them when your college/university publishes its calendar.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASKS VIEW -->
+      <section class="view" id="tasks">
+        <div class="two">
+          <div class="panel">
+            <h2>Add a task</h2>
+            <div class="field"><label>Task</label><input id="taskTitle" placeholder="What needs to get done?"></div>
+            <div class="formrow">
+              <div class="field"><label>Category</label>
+                <select id="taskCategory">
+                  <option>Academics</option>
+                  <option>Skills</option>
+                  <option>UPSC</option>
+                  <option>Health</option>
+                  <option>Personal</option>
+                  <option>Project</option>
+                </select>
+              </div>
+              <div class="field"><label>Due date</label><input type="date" id="taskDate" min="2027-01-01" max="2027-12-31"></div>
+            </div>
+            <div class="field"><label>Priority</label>
+              <select id="taskPriority">
+                <option>Medium</option>
+                <option>High</option>
+                <option>Low</option>
+              </select>
+            </div>
+            <button class="btn primary" id="saveTask">＋ Add task</button>
+          </div>
+          <div class="panel">
+            <h2>Task progress</h2>
+            <div class="row"><span class="muted">Completion</span><b id="taskPercent">0%</b></div>
+            <div class="progress"><span id="taskProgress" style="width:0%"></span></div>
+            <p class="muted" style="font-size:12px;margin-top:13px">Keep tasks small and actionable. You can mark them complete or delete them anytime.</p>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:15px">
+          <div class="row">
+            <h2>Task master list</h2>
+            <select id="taskFilter" style="max-width:150px;padding:8px;border:1px solid var(--line);border-radius:8px">
+              <option>All</option>
+              <option>Pending</option>
+              <option>Completed</option>
+            </select>
+          </div>
+          <div id="taskList" class="list" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- ACADEMICS VIEW -->
+      <section class="view" id="academics">
+        <div class="notice">RGPV dates vary by course, semester and official notice. This section is editable: add your actual timetable and exam dates after they are announced.</div>
+        <div class="two">
+          <div class="panel">
+            <h2>Semester focus</h2>
+            <div class="field"><label>Semester</label><input id="semester" value="B.Tech CSE · Semester 2"></div>
+            <div class="field"><label>Academic target</label><input id="academicGoal" value="Complete syllabus, revise and practise PYQs"></div>
+            <button class="btn primary" id="saveAcademic">Save academic plan</button>
+          </div>
+          <div class="panel">
+            <h2>Add exam / academic date</h2>
+            <div class="field"><label>Subject or event</label><input id="examTitle" placeholder="Subject name / practical / exam"></div>
+            <div class="formrow">
+              <div class="field"><label>Date</label><input type="date" id="examDate" min="2027-01-01" max="2027-12-31"></div>
+              <div class="field"><label>Type</label>
+                <select id="examType">
+                  <option>End-sem exam</option>
+                  <option>Mid-sem exam</option>
+                  <option>Practical</option>
+                  <option>Assignment</option>
+                  <option>Result</option>
+                  <option>Form deadline</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn primary" id="saveExam">Add to calendar</button>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:15px">
+          <h2>RGPV exam & deadline tracker</h2>
+          <div id="examList" class="list"></div>
+        </div>
+      </section>
+
+      <!-- SKILLS VIEW -->
+      <section class="view" id="skills">
+        <div class="panel">
+          <h2>Your 2027 learning roadmap</h2>
+          <p class="muted" style="font-size:12px">A suggested sequence based on your current C++/OOPM progress and planned CSE skills. Edit the status as you learn.</p>
+          <div id="skillList" class="list"></div>
+        </div>
+      </section>
+
+      <!-- HABITS VIEW -->
